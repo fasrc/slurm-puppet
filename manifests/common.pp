@@ -51,12 +51,12 @@ class slurm::common (
 
   file { '/usr/local/bin/showq':
     ensure => link,
-    target => '/slurm/etc/slurm/showq',
+    target => '/n/sw/showq/showq',
   }
 
   file { '/usr/local/bin/showq-slurm':
     ensure => link,
-    target => '/slurm/etc/slurm/showq',
+    target => '/n/sw/showq/showq',
   }
 
   file { '/usr/local/bin/lsload':
