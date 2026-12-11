@@ -18,6 +18,7 @@ class slurm::client (
   $slurm_version = $slurm::common::slurm_version
   $slurm_user    = $slurm::common::slurm_user
   $slurm_group   = $slurm::common::slurm_group
+  $conf_server   = $slurm::common::conf_server
 
   ensure_packages($slurm_client_pkgs, {
       'ensure' => $slurm_version,
