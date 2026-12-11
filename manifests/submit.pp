@@ -1,5 +1,9 @@
 # slurm::submit includes everything needed for submit hosts
-class slurm::submit {
+class slurm::submit (
+  String  $service_name         = 'sackd',
+  String  $service_ensure       = 'running',
+  Boolean $service_enable       = true,
+){
   include slurm::common
 
   $slurm_version = $slurm::common::slurm_version
@@ -27,6 +31,7 @@ class slurm::submit {
       Package['slurm-sackd'],
       Service['munge'],
       Systemd::Dropin_file['10-sackd-configless.conf'],
+      File['/etc/slurm/slurm.key'],
       User[$slurm_user],
       Group[$slurm_group],
     ],

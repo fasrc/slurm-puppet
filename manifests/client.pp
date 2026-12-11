@@ -1,17 +1,20 @@
 # slurm::client includes everything needed for client hosts
 class slurm::client (
-  Array   $slurm_client_pkgs    = ['slurm-slurmd','slurm-pam_slurm'],
-  String  $service_name         = 'slurmd',
-  String  $service_ensure       = 'running',
-  Boolean $service_enable       = true,
-  String  $constrain_cores      = 'yes',
-  String  $constrain_ram_space  = 'yes',
-  String  $constrain_swap_space = 'yes',
-  String  $constrain_devices    = 'yes',
-  String  $container_scratch    = '/tmp',
-  Boolean $check_kernel         = false,
-  String  $kernel_version       = '4.18.0-425.10.1.el8_7.x86_64',
-  String  $orphan_check         = 'present',
+  Array   $slurm_client_pkgs     = ['slurm-slurmd','slurm-pam_slurm'],
+  String  $slurmd_service_name   = 'slurmd',
+  String  $slurmd_service_ensure = 'running',
+  Boolean $slurmd_service_enable = true,
+  String  $sackd_service_name    = 'sackd',
+  String  $sackd_service_ensure  = 'stopped',
+  Boolean $sackd_service_enable  = false,
+  String  $constrain_cores       = 'yes',
+  String  $constrain_ram_space   = 'yes',
+  String  $constrain_swap_space  = 'yes',
+  String  $constrain_devices     = 'yes',
+  String  $container_scratch     = '/tmp',
+  Boolean $check_kernel          = false,
+  String  $kernel_version        = '4.18.0-425.10.1.el8_7.x86_64',
+  String  $orphan_check          = 'present',
 ) {
   include slurm::common
 
@@ -179,9 +182,9 @@ class slurm::client (
   }
 
   service { 'slurmd':
-    ensure  => $service_ensure,
-    name    => $service_name,
-    enable  => $service_enable,
+    ensure  => $slurmd_service_ensure,
+    name    => $slurmd_service_name,
+    enable  => $slurmd_service_enable,
     require => [
       Package['slurm-slurmd'],
       Service['munge'],
@@ -198,4 +201,32 @@ class slurm::client (
       Group[$slurm_group],
     ],
   }
+  
+  if not $slurmd_service_enable {
+    ensure_packages('slurm-sackd', {'ensure' => $slurm_version})
+
+    systemd::dropin_file { '10-sackd-slurm-user.conf':
+      unit    => 'sackd.service',
+      content => template('slurm/slurm-user-dropin.erb'),
+    }
+  
+    systemd::dropin_file { '10-sackd-configless.conf':
+      unit    => 'sackd.service',
+      content => template('slurm/sackd-configless.conf.erb'),
+    }
+  
+    service { 'sackd':
+      ensure  => $sackd_service_ensure,
+      name    => $sackd_service_name,
+      enable  => $sackd_service_enable,
+      require => [
+        Package['slurm-sackd'],
+        Service['munge'],
+        Systemd::Dropin_file['10-sackd-configless.conf'],
+        File['/etc/slurm/slurm.key'],
+        User[$slurm_user],
+        Group[$slurm_group],
+      ],
+    }
+  } 
 }
