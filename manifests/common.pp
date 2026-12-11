@@ -10,6 +10,7 @@ class slurm::common (
   String  $slurm_gid            = '402600',
   String  $jobstats_prom_server = '',
   String  $conf_server          = 'slurm-test:6820',
+  String  $slurm_key            = '',
 ) {
   ensure_packages($slurm_pkgs, { 'ensure' => $slurm_version })
   ensure_packages(['pmix'], { 'ensure' => $pmix_version })
@@ -42,6 +43,13 @@ class slurm::common (
   file { '/etc/slurm/topology.conf':
     ensure => link,
     target => '/slurm/etc/slurm/topology.conf',
+  }
+  
+  file { '/etc/slurm/slurm.key':
+    source => $slurm_key,
+    owner  => $slurm_user,
+    group  => $slurm_group,
+    mode   => '0600',
   }
 
   file { '/etc/sysconfig/slurm':
