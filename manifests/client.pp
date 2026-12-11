@@ -12,7 +12,6 @@ class slurm::client (
   Boolean $check_kernel         = false,
   String  $kernel_version       = '4.18.0-425.10.1.el8_7.x86_64',
   String  $orphan_check         = 'present',
-  String  $conf_server          = 'slurm-test:6820',
 ) {
   include slurm::common
 

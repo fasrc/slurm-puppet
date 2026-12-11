@@ -2,6 +2,8 @@
 class slurm::submit {
   include slurm::common
 
+  ensure_packages('slurm-sackd', {'ensure' => $slurm_version})
+
   file { '/usr/local/bin/watch':
     source  => 'puppet:///modules/slurm/watch',
     owner   => 'root',
