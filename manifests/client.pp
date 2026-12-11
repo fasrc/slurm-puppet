@@ -192,7 +192,7 @@ class slurm::client (
       File['/usr/local/bin/slurm_task_prolog'],
       File['/usr/local/bin/node_monitor'],
       File['/etc/slurm/cgroup.conf'],
-      Dropin['10-slurmd-configless.conf'],
+      Systemd::Dropin_file['10-slurmd-configless.conf'],
       User[$slurm_user],
       Group[$slurm_group],
     ],
