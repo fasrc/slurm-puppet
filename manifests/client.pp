@@ -84,6 +84,12 @@ class slurm::client (
     mode    => '0755',
   }
 
+  if $slurmd_service_enable {
+    $service_name='slurmd'
+  } else {
+    $service_name='sackd'
+  }
+  
   file { '/usr/local/sbin/slurm_restart':
     content => template('slurm/slurm_restart.erb'),
     owner   => 'root',
@@ -202,7 +208,7 @@ class slurm::client (
     ],
   }
   
-  if not $slurmd_service_enable {
+  if !$slurmd_service_enable {
     ensure_packages('slurm-sackd', {'ensure' => $slurm_version})
 
     systemd::dropin_file { '10-sackd-slurm-user.conf':

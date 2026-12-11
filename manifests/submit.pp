@@ -22,6 +22,13 @@ class slurm::submit (
     unit    => 'sackd.service',
     content => template('slurm/sackd-configless.conf.erb'),
   }
+
+  file { '/usr/local/sbin/slurm_restart':
+    content => template('slurm/slurm_restart.erb'),
+    owner   => 'root',
+    group   => 'root',
+    mode    => '0755',
+  }
   
   service { 'sackd':
     ensure  => $service_ensure,
