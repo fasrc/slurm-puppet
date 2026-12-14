@@ -11,6 +11,7 @@ class slurm::common (
   String  $jobstats_prom_server = '',
   String  $conf_server          = 'slurm-test:6820',
   String  $slurm_key            = '',
+  String  $slurm_key_ensure     = 'absent',
 ) {
   ensure_packages($slurm_pkgs, { 'ensure' => $slurm_version })
   ensure_packages(['pmix'], { 'ensure' => $pmix_version })
@@ -46,7 +47,7 @@ class slurm::common (
   }
   
   file { '/etc/slurm/slurm.key':
-    ensure => absent,
+    ensure => $slurm_key_ensure,
     source => $slurm_key,
     owner  => $slurm_user,
     group  => $slurm_group,
