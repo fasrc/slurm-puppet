@@ -190,7 +190,7 @@ class slurm::client (
 
   service { 'slurmd':
     ensure  => $service_ensure,
-    name    => $slurmd_service_name',
+    name    => $slurmd_service_name,
     enable  => $service_enable,
     require => [
       Package['slurm-slurmd'],
