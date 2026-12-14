@@ -46,6 +46,7 @@ class slurm::common (
   }
   
   file { '/etc/slurm/slurm.key':
+    ensure => absent,
     source => $slurm_key,
     owner  => $slurm_user,
     group  => $slurm_group,
