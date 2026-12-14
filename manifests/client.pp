@@ -1,9 +1,10 @@
 # slurm::client includes everything needed for client hosts
 class slurm::client (
   Array   $slurm_client_pkgs     = ['slurm-slurmd','slurm-pam_slurm'],
+  String  $service_name   = 'slurmd',
+  String  $service_ensure = 'running',
+  Boolean $service_enable = true,
   String  $slurmd_service_name   = 'slurmd',
-  String  $slurmd_service_ensure = 'running',
-  Boolean $slurmd_service_enable = true,
   String  $sackd_service_name    = 'sackd',
   String  $sackd_service_ensure  = 'stopped',
   Boolean $sackd_service_enable  = false,
@@ -188,9 +189,9 @@ class slurm::client (
   }
 
   service { 'slurmd':
-    ensure  => $slurmd_service_ensure,
-    name    => $slurmd_service_name,
-    enable  => $slurmd_service_enable,
+    ensure  => $service_ensure,
+    name    => $slurmd_service_name',
+    enable  => $service_enable,
     require => [
       Package['slurm-slurmd'],
       Service['munge'],
