@@ -1,10 +1,9 @@
 # slurm::client includes everything needed for client hosts
 class slurm::client (
   Array   $slurm_client_pkgs     = ['slurm-slurmd','slurm-pam_slurm'],
-  String  $service_name   = 'slurmd',
+  String  $slurmd_service_name   = 'slurmd',
   String  $service_ensure = 'running',
   Boolean $service_enable = true,
-  String  $slurmd_service_name   = 'slurmd',
   String  $sackd_service_name    = 'sackd',
   String  $sackd_service_ensure  = 'stopped',
   Boolean $sackd_service_enable  = false,
@@ -86,9 +85,9 @@ class slurm::client (
   }
 
   if $slurmd_service_enable {
-    $service_name='slurmd'
+    $service_name=$slurmd_service_name
   } else {
-    $service_name='sackd'
+    $service_name=$sackd_service_name
   }
   
   file { '/usr/local/sbin/slurm_restart':
