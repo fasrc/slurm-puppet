@@ -38,7 +38,6 @@ class slurm::submit (
       Package['slurm-sackd'],
       Service['munge'],
       Systemd::Dropin_file['10-sackd-configless.conf'],
-      File['/etc/slurm/slurm.key'],
       User[$slurm_user],
       Group[$slurm_group],
     ],
