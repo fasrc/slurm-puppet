@@ -84,7 +84,7 @@ class slurm::client (
     mode    => '0755',
   }
 
-  if $slurmd_service_enable {
+  if $service_enable {
     $service_name=$slurmd_service_name
   } else {
     $service_name=$sackd_service_name
@@ -207,7 +207,7 @@ class slurm::client (
     ],
   }
   
-  if !$slurmd_service_enable {
+  if !$service_enable {
     ensure_packages('slurm-sackd', {'ensure' => $slurm_version})
 
     systemd::dropin_file { '10-sackd-slurm-user.conf':
