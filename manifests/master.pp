@@ -22,6 +22,10 @@ class slurm::master (
   String            $max_stack_size          = 'infinity',
   Boolean           $enable_slurmrestd       = false,
   Boolean           $xdmod_cron              = false,
+  String            $constrain_cores         = 'yes',
+  String            $constrain_ram_space     = 'yes',
+  String            $constrain_swap_space    = 'yes',
+  String            $constrain_devices       = 'yes',
   Optional[String]  $jwt_key                 = 'file:///root/jwt_hs256.key',
 ){
   include slurm::common
@@ -73,12 +77,38 @@ class slurm::master (
     owner  => 'root',
     group  => 'root',
   }
+  
+  file { '/etc/slurm/gres.conf':
+    source => "puppet:///modules/filestore/slurm/${cluster}/gres.conf",
+    owner  => 'root',
+    group  => 'root',
+  }
 
   file { '/etc/slurm/job_submit.lua':
     source => "puppet:///modules/filestore/slurm/${cluster}/job_submit.lua",
     owner  => 'root',
     group  => 'root',
     mode   => '0644',
+  }
+
+  file { '/etc/slurm/acct_gather.conf' :
+    source  => 'puppet:///modules/slurm/acct_gather.conf',
+    owner   => 'root',
+    group   => 'root',
+    require => [
+      Package['slurm'],
+      File['/etc/slurm'],
+    ],
+  }
+
+  file { '/etc/slurm/cgroup.conf' :
+    content => template('slurm/cgroup.conf.erb'),
+    owner   => 'root',
+    group   => 'root',
+    require => [
+      Package['slurm'],
+      File['/etc/slurm'],
+    ],
   }
 
   file { '/etc/slurm/slurmdbd.conf':

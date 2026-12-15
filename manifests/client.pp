@@ -183,7 +183,6 @@ class slurm::client (
   }
 
   systemd::dropin_file { '10-slurmd-configless.conf':
-    ensure  => absent,
     unit    => 'slurmd.service',
     content => template('slurm/slurmd-configless.conf.erb'),
   }
@@ -201,7 +200,7 @@ class slurm::client (
       File['/etc/slurm/epilog.d'],
       File['/usr/local/bin/slurm_task_prolog'],
       File['/usr/local/bin/node_monitor'],
-      File['/etc/slurm/cgroup.conf'],
+      Systemd::Dropin_file['10-slurmd-configless.conf'],
       User[$slurm_user],
       Group[$slurm_group],
     ],
