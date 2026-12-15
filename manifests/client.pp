@@ -33,6 +33,16 @@ class slurm::client (
     },
   )
 
+  file { '/etc/slurm/slurm.conf':
+    ensure => 'absent',
+    target => '/slurm/etc/slurm/slurm.conf',
+  }
+
+  file { '/etc/slurm/topology.conf':
+    ensure => 'absent',
+    target => '/slurm/etc/slurm/topology.conf',
+  }
+
   file { '/var/slurmd':
     ensure  => directory,
     owner   => $slurm_user,

@@ -45,7 +45,7 @@ class slurm::master (
     group  => 'root',
   }
 
-  file { ['/slurm/etc', '/slurm/etc/slurm', '/slurm/archive', '/slurm/spool', '/var/spool/slurm/']:
+  file { ['/slurm/archive', '/slurm/spool', '/var/spool/slurm/']:
     ensure => directory,
     owner  => $slurm_user,
     group  => $slurm_group,
@@ -66,13 +66,13 @@ class slurm::master (
     ],
   }
 
-  file { '/slurm/etc/slurm/slurm.conf':
+  file { '/etc/slurm/slurm.conf':
     source => "puppet:///modules/filestore/slurm/${cluster}/slurm.conf",
     owner  => 'root',
     group  => 'root',
   }
 
-  file { '/slurm/etc/slurm/topology.conf':
+  file { '/etc/slurm/topology.conf':
     source => "puppet:///modules/filestore/slurm/${cluster}/topology.conf",
     owner  => 'root',
     group  => 'root',
@@ -168,8 +168,8 @@ class slurm::master (
     require => [
       File['/slurm/spool'],
       File['/etc/sysconfig/slurm'],
-      File['/slurm/etc/slurm/slurm.conf'],
-      File['/slurm/etc/slurm/topology.conf'],
+      File['/etc/slurm/slurm.conf'],
+      File['/etc/slurm/topology.conf'],
       File['/usr/local/sbin/jobstats-epilogslurmctld.sh'],
       File['/usr/local/bin/jobstats_mail.sh'],
 	  File['/etc/slurm/acct_gather.conf'],

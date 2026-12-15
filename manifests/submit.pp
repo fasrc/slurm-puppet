@@ -13,6 +13,16 @@ class slurm::submit (
   
   ensure_packages('slurm-sackd', {'ensure' => $slurm_version})
 
+  file { '/etc/slurm/slurm.conf':
+    ensure => 'absent',
+    target => '/slurm/etc/slurm/slurm.conf',
+  }
+
+  file { '/etc/slurm/topology.conf':
+    ensure => 'absent',
+    target => '/slurm/etc/slurm/topology.conf',
+  }
+
   systemd::dropin_file { '10-sackd-slurm-user.conf':
     unit    => 'sackd.service',
     content => template('slurm/slurm-user-dropin.erb'),
