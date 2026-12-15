@@ -157,7 +157,6 @@ class slurm::client (
     require => File['/etc/slurm/epilog.d'],
   }
 
-
   file { '/etc/slurm/acct_gather.conf' :
     content => template('slurm/acct_gather.conf.erb'),
     owner   => 'root',
@@ -176,10 +175,6 @@ class slurm::client (
       Package['slurm'],
       File['/etc/slurm'],
     ],
-  }
-
-  file { '/etc/slurm/cgroup_allowed_devices_file.conf' :
-    ensure => absent,
   }
 
   systemd::dropin_file { '10-slurmd-configless.conf':
