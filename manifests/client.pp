@@ -168,23 +168,11 @@ class slurm::client (
   }
 
   file { '/etc/slurm/acct_gather.conf' :
-    content => template('slurm/acct_gather.conf.erb'),
-    owner   => 'root',
-    group   => 'root',
-    require => [
-      Package['slurm'],
-      File['/etc/slurm'],
-    ],
+    ensure  => 'absent',
   }
 
   file { '/etc/slurm/cgroup.conf' :
-    content => template('slurm/cgroup.conf.erb'),
-    owner   => 'root',
-    group   => 'root',
-    require => [
-      Package['slurm'],
-      File['/etc/slurm'],
-    ],
+    ensure  => 'absent',
   }
 
   systemd::dropin_file { '10-slurmd-configless.conf':
