@@ -16,7 +16,7 @@ PurgeTXNAfter=<%= @slurmdbd_purge_time %>
 PurgeUsageAfter=<%= @slurmdbd_purge_time %>
 
 # Authentication info
-AuthType=auth/munge
+AuthType=<%= @slurmdbd_auth_type %>
 
 # slurmDBD info
 CommitDelay=1

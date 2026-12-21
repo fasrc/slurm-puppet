@@ -8,6 +8,7 @@ class slurm::master (
   String            $slurmdbd_loc            = '',
   String            $slurmdbd_debug_flags    = 'DB_USAGE',
   String            $slurmdbd_max_query_time = '30-00:00:00',
+  String            $slurmdbd_auth_type      = 'auth/munge',
   Integer           $aio_max_nr              = 1048576,
   Integer           $somaxconn               = 4096,
   Integer           $syn_backlog             = 16384,
